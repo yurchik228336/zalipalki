@@ -126,8 +126,10 @@ export class Stage {
     const s = c.width / v.w;
     const sh = this.shakeAmt > 0.3 ? this.shakeAmt : 0;
     const shx = sh ? (Math.random() - 0.5) * 2 * sh : 0, shy = sh ? (Math.random() - 0.5) * 2 * sh : 0;
-    g.setTransform(s, 0, 0, s, -v.x * s, -v.y * s);
+    g.setTransform(1, 0, 0, 1, 0, 0);
     g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+    g.fillStyle = '#000'; g.fillRect(0, 0, c.width, c.height);
+    g.setTransform(s, 0, 0, s, -v.x * s, -v.y * s);
     this.drawBg(g);
     g.setTransform(s, 0, 0, s, (-v.x + shx) * s, (-v.y + shy) * s);
     g.save();

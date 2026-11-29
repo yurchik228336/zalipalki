@@ -46,10 +46,10 @@ function buildCards() {
     wrap.appendChild(card);
     const c = card.querySelector('canvas');
     const dpr = Math.min(2, window.devicePixelRatio || 1);
-    c.width = Math.round(150 * dpr); c.height = Math.round((c.width * 10) / 9);
+    c.width = Math.round(170 * dpr); c.height = Math.round((c.width * 3) / 4);
     const st = new Stage(c, { thumb: true });
     st.settings.glow = 0.7;
-    st.view = { x: 0, y: 960 - 600, w: 1080, h: 1200 };
+    st.view = { x: -100, y: 960 - 480, w: 1280, h: 960 };
     st.load(p, defaults(p), 7 + i);
     st.advance(1.2);
     thumbs.push({ st, card, visible: true });
