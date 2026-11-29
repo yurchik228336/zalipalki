@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Генератор залипалок — залипательные физические видео для нарезок</title>
+  <meta name="description" content="Open-source генератор залипательных физических анимаций для нижней половины вертикальных видео (TikTok, Shorts, Reels). 8 пресетов, рандом, запись видео 1080×1920 прямо в браузере." />
+  <meta property="og:title" content="Генератор залипалок" />
+  <meta property="og:description" content="8 залипательных физических пресетов + запись видео 1080×1920 прямо в браузере. Бесплатно и open-source." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#141416" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141416'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%238b5cf6' stroke-width='5' stroke-dasharray='110 30'/%3E%3Ccircle cx='32' cy='32' r='12' fill='none' stroke='%23c4b5fd' stroke-width='4' stroke-dasharray='50 26'/%3E%3Ccircle cx='38' cy='30' r='4' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Unbounded:wght@700;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="app">
+    <header class="top">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"><span></span><span></span><i></i></div>
+        <div>
+          <h1>Генератор залипалок</h1>
+          <p class="sub">Залипательная физика для нижней половины нарезок. Open-source, работает прямо в браузере — без регистрации и сервера.</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <a class="btn ghost" id="repoLink" href="https://github.com/yurchik228336/zalipalki" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </header>
+
+    <section class="presets" id="presets" aria-label="Пресеты"></section>
+
+    <main class="workspace">
+      <aside class="panel" id="panel">
+        <div class="panel-head">
+          <h2 id="pTitle"></h2>
+          <p id="pDesc"></p>
+        </div>
+        <div class="btn-row">
+          <button id="btnRandom" class="btn primary" title="Случайные параметры (G)">🎲 Рандом</button>
+          <button id="btnDefault" class="btn">По умолчанию</button>
+        </div>
+        <div class="seed-row">
+          <label for="seed">Сид</label>
+          <input id="seed" type="number" min="1" max="999999" inputmode="numeric" />
+          <button id="btnSeedGen" class="btn small" title="Сгенерировать рандомные параметры из этого сида — один сид всегда даёт одну и ту же залипалку">Параметры из сида</button>
+        </div>
+
+        <details class="sec" open>
+          <summary>Параметры</summary>
+          <div id="controls" class="controls"></div>
+        </details>
+
+        <details class="sec" open>
+          <summary>Вид</summary>
+          <div class="controls">
+            <div class="ctl text"><label for="titleText">Текст сверху (попадает в видео)</label><input id="titleText" type="text" maxlength="80" placeholder="Например: Сколько колец пробьёт шарик?" /></div>
+            <div class="ctl toggle"><label for="counters">Счётчики на видео</label><label class="switch"><input id="counters" type="checkbox" /><span></span></label></div>
+            <div class="ctl select"><label for="bg">Фон</label><select id="bg"><option value="black">Чёрный</option><option value="violet">Фиолетовое сияние</option><option value="space">Космос</option><option value="grid">Сетка</option></select></div>
+            <div class="ctl range"><label>Свечение</label><div class="rrow"><input id="glow" type="range" min="0" max="1.2" step="0.05" value="0.55" /><input class="num" id="glowNum" type="number" min="0" max="1.2" step="0.05" value="0.55" /></div></div>
+            <div class="ctl toggle"><label for="autoRestart">Автоперезапуск по окончании</label><label class="switch"><input id="autoRestart" type="checkbox" checked /><span></span></label></div>
+            <div class="ctl range"><label>Громкость звуков</label><div class="rrow"><input id="volume" type="range" min="0" max="1" step="0.05" value="0.6" /><input class="num" id="volumeNum" type="number" min="0" max="1" step="0.05" value="0.6" /></div></div>
+          </div>
+        </details>
+
+        <details class="sec" open id="exportSec">
+          <summary>🎬 Экспорт видео</summary>
+          <div class="controls">
+            <div class="grid2">
+              <div class="ctl select"><label for="exDur">Длительность</label><select id="exDur"><option value="5">5 с</option><option value="10">10 с</option><option value="15" selected>15 с</option><option value="20">20 с</option><option value="30">30 с</option><option value="60">60 с</option></select></div>
+              <div class="ctl select"><label for="exFps">FPS</label><select id="exFps"><option value="30">30</option><option value="60" selected>60</option></select></div>
+              <div class="ctl select"><label for="exRes">Разрешение</label><select id="exRes"><option value="1080" selected>1080p</option><option value="720">720p</option></select></div>
+              <div class="ctl select"><label for="exFmt">Формат</label><select id="exFmt"><option value="mp4">MP4</option><option value="webm">WebM</option></select></div>
+            </div>
+            <div class="ctl select"><label for="exArea">Область кадра</label><select id="exArea"></select></div>
+            <div class="ctl toggle"><label for="exRestart">Начать симуляцию заново</label><label class="switch"><input id="exRestart" type="checkbox" checked /><span></span></label></div>
+            <div class="ctl toggle"><label for="exAudio">Звук в записи (если включён 🔊)</label><label class="switch"><input id="exAudio" type="checkbox" checked /><span></span></label></div>
+            <div class="btn-row">
+              <button id="btnRecord" class="btn primary big">⏺ Записать видео</button>
+              <button id="btnShot" class="btn" title="Сохранить кадр в PNG">📸 PNG</button>
+            </div>
+            <div class="progress" id="recProgress" hidden><div></div></div>
+            <div id="recResult" class="rec-result" hidden></div>
+            <p class="note" id="exNote"></p>
+          </div>
+        </details>
+
+        <details class="sec" open>
+          <summary>🔗 Поделиться и избранное</summary>
+          <div class="controls">
+            <div class="btn-row"><button id="btnCopy" class="btn">🔗 Скопировать ссылку</button></div>
+            <p class="note">В ссылке зашиты пресет, сид и все параметры — у друга откроется ровно такая же залипалка.</p>
+            <div class="fav-row"><input id="favName" type="text" maxlength="40" placeholder="Название (необязательно)" /><button id="btnFav" class="btn">⭐ В избранное</button></div>
+            <ul id="favList" class="fav-list"></ul>
+          </div>
+        </details>
+      </aside>
+
+      <section class="stage-wrap">
+        <div class="toolbar">
+          <button id="btnPlay" class="tbtn" title="Пауза / продолжить (пробел)">⏸</button>
+          <button id="btnRestart" class="tbtn" title="Перезапуск (R)">↻</button>
+          <select id="speed" class="tsel" title="Скорость симуляции">
+            <option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="3">3×</option>
+          </select>
+          <button id="btnSound" class="tbtn" title="Звуки">🔇</button>
+          <button id="btnCounters" class="tbtn" title="Счётчики на видео">🔢</button>
+          <button id="btnClean" class="tbtn" title="Чистый режим для записи экрана (F)">⛶</button>
+          <span class="spacer"></span>
+          <span class="fps" id="fps">— fps</span>
+        </div>
+        <div class="stage" id="stage">
+          <canvas id="main" width="720" height="1280"></canvas>
+          <div class="guide" id="guide"></div>
+          <div class="rec-badge" id="recBadge" hidden>● REC</div>
+          <button class="clean-exit" id="cleanExit" title="Выйти (Esc)">✕</button>
+        </div>
+        <p class="caption">Живой предпросмотр. Пунктир — область, которая обычно попадает в ролик под вебкой.</p>
+        <p class="hint">Пробел — пауза · R — перезапуск · G — рандом · F — чистый режим · S — скриншот</p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div>
+        <b>Генератор залипалок</b> — бесплатный open-source проект под лицензией
+        <a href="https://github.com/yurchik228336/zalipalki/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a>.
+        Всё считается локально в браузере: ничего не загружается на сервер.
+      </div>
+      <div>
+        <a href="https://github.com/yurchik228336/zalipalki" target="_blank" rel="noopener">Исходный код на GitHub</a> ·
+        <a href="https://github.com/yurchik228336/zalipalki/issues" target="_blank" rel="noopener">Предложить идею</a>
+      </div>
+    </footer>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
