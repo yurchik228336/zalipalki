@@ -161,6 +161,8 @@ function selectPreset(id, { fresh = false } = {}) {
   state.presetId = preset.id;
   if (fresh) { state.params = defaults(preset); }
   document.querySelectorAll('.card').forEach((c) => c.classList.toggle('active', c.dataset.id === preset.id));
+  const wrapEl = $('#presets'), act = wrapEl.querySelector('.card.active');
+  if (act && wrapEl.scrollWidth > wrapEl.clientWidth + 4) wrapEl.scrollTo({ left: act.offsetLeft - 12, behavior: 'smooth' });
   $('#pTitle').textContent = preset.title;
   $('#pDesc').textContent = preset.desc;
   buildControls();

@@ -2,7 +2,7 @@ import { TAU } from '../engine/physics.js';
 import { hexToRgb, mix } from '../engine/color.js';
 
 const TEAM_SETS = {
-  classic: [['Ночь', '#1b1f3b', '#9fb4ff'], ['День', '#e9e4d0', '#1b1f3b'], ['Закат', '#ff5a36', '#2a0d00'], ['Мята', '#2ee6a6', '#00281b']],
+  classic: [['Ночь', '#1b1f3b', '#9fb4ff'], ['День', '#d6cfb8', '#1b1f3b'], ['Закат', '#ff5a36', '#2a0d00'], ['Мята', '#2ee6a6', '#00281b']],
   neon: [['Розовые', '#ff2fa0', '#ffffff'], ['Голубые', '#22d3ee', '#002b33'], ['Лайм', '#a3ff12', '#1a2b00'], ['Фиолет', '#8b5cf6', '#ffffff']],
   candy: [['Клубника', '#ff6b9a', '#ffffff'], ['Черника', '#5b6cff', '#ffffff'], ['Лимон', '#ffe14d', '#3b2f00'], ['Мята', '#5ff2c4', '#003325']],
 };
