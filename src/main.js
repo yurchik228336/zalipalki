@@ -1,5 +1,5 @@
 import './style.css';
-import { PRESETS, byId } from './presets/index.js';
+import { PRESETS, CATEGORIES, byId } from './presets/index.js';
 import { Stage, AREAS, guideOf, W, H } from './engine/stage.js';
 import { Sound } from './engine/audio.js';
 import { Recorder, pickMime } from './engine/recorder.js';
@@ -35,24 +35,39 @@ function toast(msg) {
 
 // ---------- карточки пресетов с живыми миниатюрами ----------
 const thumbs = [];
+const TALL = new Set(['race', 'sand', 'pendulum', 'shaft']);
+let catFilter = 'all', query = '';
 function buildCards() {
   const wrap = $('#presets');
+  const bar = $('#presetBar');
+  bar.innerHTML = CATEGORIES.map(([k, l]) => {
+    const n = k === 'all' ? PRESETS.length : PRESETS.filter((p) => p.cat === k).length;
+    return `<button class="chip${k === 'all' ? ' on' : ''}" data-cat="${k}">${l} <span>${n}</span></button>`;
+  }).join('') + `<input id="presetSearch" class="psearch" type="search" placeholder="🔍 Поиск пресета…" aria-label="Поиск пресета">`;
+  bar.querySelectorAll('.chip').forEach((ch) => ch.addEventListener('click', () => {
+    catFilter = ch.dataset.cat;
+    bar.querySelectorAll('.chip').forEach((c) => c.classList.toggle('on', c === ch));
+    filterCards();
+  }));
+  $('#presetSearch').addEventListener('input', (e) => { query = e.target.value.trim().toLowerCase(); filterCards(); });
   PRESETS.forEach((p, i) => {
     const card = document.createElement('button');
     card.className = 'card';
     card.dataset.id = p.id;
-    card.innerHTML = `<canvas width="216" height="240"></canvas><b>${i + 1}. ${p.title}</b><small>${p.desc}</small>`;
+    card.title = p.desc;
+    card.innerHTML = `<canvas role="img" aria-label="Анимированное превью пресета «${p.title}»"></canvas>${p.isNew ? '<em class="new">NEW</em>' : ''}<b>${p.title}</b><small>${p.desc}</small>`;
     card.addEventListener('click', () => selectPreset(p.id, { fresh: true }));
     wrap.appendChild(card);
     const c = card.querySelector('canvas');
     const dpr = Math.min(2, window.devicePixelRatio || 1);
-    c.width = Math.round(170 * dpr); c.height = Math.round((c.width * 3) / 4);
+    c.width = Math.round(160 * dpr); c.height = Math.round((c.width * 3) / 4);
     const st = new Stage(c, { thumb: true });
     st.settings.glow = 0.7;
-    st.view = { x: -100, y: 960 - 480, w: 1280, h: 960 };
+    st.view = TALL.has(p.id) ? { x: -193, y: 960 - 560, w: 1467, h: 1100 } : { x: -100, y: 960 - 480, w: 1280, h: 960 };
     st.load(p, defaults(p), 7 + i);
     st.advance(1.2);
-    thumbs.push({ st, card, visible: true });
+    st.render();
+    thumbs.push({ st, card, p, visible: true, shown: true });
   });
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((es) => es.forEach((e) => {
@@ -61,6 +76,14 @@ function buildCards() {
     }));
     thumbs.forEach((t) => io.observe(t.card));
   }
+}
+function filterCards() {
+  let shown = 0;
+  for (const t of thumbs) {
+    const ok = (catFilter === 'all' || t.p.cat === catFilter) && (!query || (t.p.title + ' ' + t.p.desc).toLowerCase().includes(query));
+    t.card.hidden = !ok; t.shown = ok; if (ok) shown++;
+  }
+  $('#presetEmpty').hidden = shown > 0;
 }
 
 // ---------- генерация контролов из схемы параметров ----------
@@ -100,6 +123,11 @@ function buildControls() {
       el.innerHTML = `<label for="${id}">${p.label}</label><label class="switch"><input id="${id}" type="checkbox" ${v ? 'checked' : ''}><span></span></label>`;
       const c = el.querySelector('input');
       c.addEventListener('change', () => setParam(p.key, c.checked));
+    } else if (p.type === 'text') {
+      el.innerHTML = `<label for="${id}">${p.label}</label><input id="${id}" type="text" maxlength="24">`;
+      const c = el.querySelector('input');
+      c.value = v;
+      c.addEventListener('input', () => setParam(p.key, c.value));
     } else if (p.type === 'select') {
       el.innerHTML = `<label for="${id}">${p.label}</label><select id="${id}">${p.options.map(([k, l]) => `<option value="${k}" ${k === v ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
       const s = el.querySelector('select');
@@ -352,7 +380,8 @@ function bindUI() {
 }
 
 // ---------- главный цикл ----------
-let last = performance.now(), frames = 0, fpsT = last, tick = 0;
+let last = performance.now(), frames = 0, fpsT = last, tick = 0, thumbDt = 0;
+const thumbDt3 = new Array(PRESETS.length).fill(0);
 function frame(now) {
   const dt = (now - last) / 1000;
   last = now;
@@ -361,12 +390,17 @@ function frame(now) {
   if (recorder.active) recorder.frame();
   tick++;
   const thumbsOn = !recorder.active && !document.body.classList.contains('clean');
-  if (thumbsOn && tick % 2 === 0) {
-    for (const t of thumbs) {
-      if (!t.visible) continue;
-      t.st.update(dt * 2);
+  if (thumbsOn) {
+    // миниатюры обновляются по очереди (каждая ~20 к/с), чтобы не мешать основному превью
+    thumbDt += dt;
+    const phase = tick % 3;
+    thumbs.forEach((t, i) => {
+      if (i % 3 !== phase || !t.visible || !t.shown) return;
+      t.st.update(thumbDt3[i] + dt);
+      thumbDt3[i] = 0;
       t.st.render();
-    }
+    });
+    thumbs.forEach((t, i) => { if (i % 3 !== phase) thumbDt3[i] += dt; });
   }
   frames++;
   if (now - fpsT > 500) { $('#fps').textContent = Math.round((frames * 1000) / (now - fpsT)) + ' fps'; frames = 0; fpsT = now; }
@@ -383,3 +417,8 @@ setCanvasRes(previewRes());
 updateGuide();
 syncPlay(); syncToggles(); renderFavs();
 requestAnimationFrame(frame);
+
+// PWA: офлайн-режим и установка как приложение
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}

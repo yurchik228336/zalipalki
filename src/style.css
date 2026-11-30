@@ -52,7 +52,16 @@ button, input, select { font: inherit; color: inherit; }
 .btn.danger { background: #3a1620; border-color: #7f1d3a; }
 
 /* карточки пресетов */
-.presets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 0 0 16px; }
+.presets { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; padding: 0 0 16px; }
+.preset-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+.chip { border: 1px solid var(--line); background: var(--card); border-radius: 99px; padding: 7px 13px; font-size: 13px; font-weight: 600; cursor: pointer; transition: .15s; color: var(--text); }
+.chip span { color: var(--muted); font-weight: 500; margin-left: 2px; }
+.chip:hover { border-color: #55555f; }
+.chip.on { background: rgba(139, 92, 246, 0.22); border-color: var(--accent); }
+.chip.on span { color: #ddd6fe; }
+.psearch { margin-left: auto; width: 200px; border-radius: 99px !important; padding: 7px 14px !important; }
+.card .new { position: absolute; top: 12px; right: 12px; font-style: normal; font-size: 10px; font-weight: 900; letter-spacing: .06em; background: linear-gradient(90deg, #ec4899, #8b5cf6); color: #fff; padding: 3px 7px; border-radius: 99px; box-shadow: 0 2px 10px rgba(236, 72, 153, 0.5); }
+.card[hidden] { display: none; }
 .card { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px; cursor: pointer; text-align: left;
   transition: transform .18s, box-shadow .18s, border-color .18s; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .card:hover { transform: translateY(-3px); border-color: #4b4b55; }
@@ -172,13 +181,16 @@ body.clean .clean-exit { display: block; position: fixed; top: 14px; right: 14px
 body.clean .clean-exit:hover, body.clean.mouse .clean-exit { opacity: 1; }
 body.clean::before { content: ''; position: fixed; inset: 0; background: #000; z-index: 40; }
 
-@media (max-width: 1250px) { .presets { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 900px) {
   #app { padding: 14px 12px 6px; }
   .workspace { grid-template-columns: 1fr; gap: 14px; }
   .leftcol { display: contents; }
   .presets { order: 1; display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 150px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; margin: 0 -12px; padding-left: 12px; padding-right: 12px; scrollbar-width: none; }
   .card { scroll-snap-align: start; }
+  .preset-bar { order: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -12px; padding: 0 12px; }
+  .chip { flex: none; }
+  .psearch { margin-left: 0; flex: none; width: 170px; }
+  #presetEmpty { order: 1; }
   .stage-wrap { order: 2; position: static; }
   .panel { order: 3; }
   .stage { height: min(72vh, 660px); }
@@ -192,3 +204,20 @@ body.clean::before { content: ''; position: fixed; inset: 0; background: #000; z
   .tbtn { width: 34px; }
   .grid2 { grid-template-columns: 1fr 1fr; }
 }
+
+/* SEO-блок */
+.about { margin-top: 36px; background: var(--bg2); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 28px; color: #d4d4d8; line-height: 1.6; font-size: 15px; }
+.about h2 { font-family: Unbounded, Inter, sans-serif; font-size: clamp(18px, 2.2vw, 24px); color: var(--text); margin: 0 0 12px; line-height: 1.3; }
+.about h3 { color: var(--text); font-size: 16px; margin: 22px 0 8px; }
+.about .lead { max-width: 980px; margin: 0; }
+.about b { color: var(--text); }
+.about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 10px; }
+.about-grid article { background: #19191c; border: 1px solid var(--line); border-radius: 14px; padding: 4px 18px 10px; }
+.about ol { padding-left: 20px; margin: 6px 0; }
+.preset-list { color: var(--muted); }
+.faq { display: grid; gap: 8px; }
+.faq details { background: #19191c; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+.faq summary { cursor: pointer; font-weight: 600; color: var(--text); }
+.faq p { margin: 8px 0 2px; }
+.about .en { color: var(--muted); font-size: 13.5px; margin-top: 20px; }
+@media (max-width: 900px) { .about { padding: 18px; font-size: 14px; } }

@@ -123,3 +123,20 @@ export function rayCircle(ox, oy, dx, dy, cx, cy, R) {
   const s = Math.sqrt(disc);
   return [-b - s, -b + s];
 }
+
+/** Ближайшая точка на отрезке. */
+export function nearestOnSegment(px, py, x1, y1, x2, y2, out) {
+  const dx = x2 - x1, dy = y2 - y1;
+  const L2 = dx * dx + dy * dy || 1e-6;
+  let t = ((px - x1) * dx + (py - y1) * dy) / L2;
+  t = t < 0 ? 0 : t > 1 ? 1 : t;
+  out[0] = x1 + dx * t; out[1] = y1 + dy * t;
+  return out;
+}
+const tmpS = [0, 0];
+/** Столкновение с отрезком, вращающимся вокруг (cx,cy) с угловой скоростью omega. */
+export function collideRotSegment(b, x1, y1, x2, y2, half, cx, cy, omega, e = 1) {
+  nearestOnSegment(b.x, b.y, x1, y1, x2, y2, tmpS);
+  const qx = tmpS[0], qy = tmpS[1];
+  return collideCirclePoint(b, qx, qy, half, -omega * (qy - cy), omega * (qx - cx), e);
+}

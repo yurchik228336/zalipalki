@@ -28,6 +28,8 @@ export function randomize(preset, seed) {
       o[p.key] = hslToHex((baseHue + ci++ * (60 + rng() * 80)) % 360, 85 + rng() * 15, 55 + rng() * 15);
     } else if (p.type === 'toggle') {
       o[p.key] = p.key === 'trail' || p.key === 'target' || p.key === 'face' ? true : rng() < 0.5;
+    } else if (p.type === 'text') {
+      o[p.key] = p.def;
     } else if (p.type === 'select') {
       o[p.key] = p.options[Math.floor(rng() * p.options.length)][0];
     }
@@ -41,6 +43,7 @@ export function coerce(preset, key, raw) {
   if (p.type === 'range') { const v = parseFloat(raw); return Number.isFinite(v) ? Math.min(p.max, Math.max(p.min, v)) : p.def; }
   if (p.type === 'toggle') return raw === true || raw === '1' || raw === 'true';
   if (p.type === 'color') { const s = String(raw).replace('#', ''); return /^[0-9a-f]{6}$/i.test(s) ? '#' + s.toLowerCase() : p.def; }
+  if (p.type === 'text') return String(raw).slice(0, 24);
   if (p.type === 'select') return p.options.some((o) => o[0] === raw) ? raw : p.def;
 }
 

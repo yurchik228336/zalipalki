@@ -1,56 +1,76 @@
 <div align="center">
 
-# ◎ Генератор залипалок
+# ◎ Генератор залипалок · Satisfying Video Generator
 
-**Залипательные физические анимации для нижней половины вертикальных видео — прямо в браузере.**
-8 пресетов, рандом в один клик, запись видео 1080×1920 без сервера и регистрации.
+**Бесплатный open-source генератор залипательных видео с физикой шариков для нижней половины нарезок TikTok, YouTube Shorts и Reels.**
+18 пресетов, рандом в один клик, запись MP4 1080×1920 прямо в браузере — без регистрации, сервера и водяных знаков.
 
-### 👉 [yurchik228336.github.io/zalipalki](https://yurchik228336.github.io/zalipalki/) 👈
+[![Открыть сайт](https://img.shields.io/badge/▶_Открыть-yurchik228336.github.io%2Fzalipalki-8b5cf6?style=for-the-badge)](https://yurchik228336.github.io/zalipalki/)
 
-![Демо](docs/demo.gif)
+[![Deploy](https://github.com/yurchik228336/zalipalki/actions/workflows/deploy.yml/badge.svg)](https://github.com/yurchik228336/zalipalki/actions/workflows/deploy.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-a78bfa.svg)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/yurchik228336/zalipalki?color=ec4899)](https://github.com/yurchik228336/zalipalki/releases)
+[![Stars](https://img.shields.io/github/stars/yurchik228336/zalipalki?style=social)](https://github.com/yurchik228336/zalipalki/stargazers)
+![Vanilla JS](https://img.shields.io/badge/vanilla-JavaScript-f7df1e?logo=javascript&logoColor=black)
+![Vite](https://img.shields.io/badge/build-Vite-646cff?logo=vite&logoColor=white)
+![PWA](https://img.shields.io/badge/PWA-офлайн-5a0fc8)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-22c55e.svg)](https://github.com/yurchik228336/zalipalki/pulls)
 
-![Скриншот](docs/screenshot.png)
+![Демо: залипательные анимации](docs/demo.gif)
 
 </div>
 
 ## Что это
 
-Нарезки стримов и подкастов часто делают в формате «сверху — человек, снизу — что-то залипательное»: шарик бьётся в кольцах, шарики размножаются, разбивалка крошит мозаику. Этот сайт генерирует такие видео сам: выбираешь пресет, жмёшь 🎲 **Рандом**, пока не понравится, и **⏺ Записать видео** — получаешь готовый MP4/WebM для монтажа.
+Формат «сверху — стример, подкаст или фильм, снизу — залипалка» удерживает зрителя до конца ролика. **Генератор залипалок** делает такие **satisfying-видео** сам: выбираешь пресет, жмёшь 🎲 **Рандом**, пока не понравится, и ⏺ **Записать видео** — получаешь готовый MP4/WebM 1080×1920 для CapCut, Premiere или DaVinci Resolve.
 
-## Пресеты
+👉 **Сайт:** https://yurchik228336.github.io/zalipalki/
 
-| # | Пресет | Суть |
-|---|--------|------|
-| 1 | **Побег из колец** | Шарик пробивает кольца по одному, кольцо осыпается осколками |
-| 2 | **Ловушки-размножители** | Две ловушки крутятся навстречу; зажатый в них шарик размножается |
-| 3 | **Шахта с шипами** | Фигуры плавают между шипами, вылет через выход — две новые сверху |
-| 4 | **Множители x1-x4** | Шарики сыплются по трубе в качающиеся желоба, ворота xN дают N шариков |
-| 5 | **Разбивалка** | Шар-разрушитель прорубает мозаику из тысяч цветных шариков (спираль, полосы, кольца…) |
-| 6 | **Комета в кольцах** | Комета пробивает кольца; мишень в центре бьётся за 3 удара, ядро поджигает комету |
-| 7 | **Лазерные битвы** | Шарики с орбитальными пушками палят лазерами, крошат кольца и друг друга |
-| 8 | **Шарик в кольцах (наш)** | Шарик-персонаж с глазками бьётся о вращающиеся радужные кольца, каждый удар — нота |
+![Скриншот интерфейса](docs/screenshot.png)
 
-У каждого пресета — десяток настроек (слайдеры, цвета, переключатели, списки), кнопки **🎲 Рандом** и **По умолчанию**.
+## 18 пресетов
 
-## Фишки
+| Категория | Пресет | Что происходит |
+|---|---|---|
+| 🌀 Кольца и отскоки | **Побег из колец** | Шарик пробивает вращающиеся кольца по одному, кольцо осыпается осколками |
+| | **Шарик в кольцах (наш)** | Шарик-персонаж с глазками бьётся о радужные кольца, каждый удар — нота |
+| | **Комета в кольцах** | Комета крошит сегменты колец; мишень в центре поджигает комету |
+| | **Растущий шарик** 🆕 | Шарик в крутящемся многоугольнике растёт с каждым ударом, пока не лопнет |
+| 🧬 Размножение | **Ловушки-размножители** | Две ловушки крутятся навстречу; зажатый шарик размножается |
+| | **Шахта с шипами** | Фигуры плавают между шипами, вылет через выход — две новые сверху |
+| | **Множители x1-x4** | Шарики сыплются в качающиеся желоба, ворота xN дают N шариков |
+| | **Плинко** 🆕 | Доска Гальтона с лузами-множителями и гистограммой |
+| | **Цепная реакция** 🆕 | Каждый сбежавший из круга шарик превращается в два новых |
+| ⚔️ Битвы и разрушение | **Разбивалка** | Шар-разрушитель прорубает мозаику из тысяч шариков |
+| | **Лазерные битвы** | Шарики с орбитальными пушками палят лазерами до последнего выжившего |
+| | **Гонка шариков** 🆕 | Цветные шарики несутся сквозь крутящиеся лопасти к финишу, пьедестал призёров |
+| | **Битва красок** 🆕 | Pong Wars: шарики захватывают клетки чужого цвета, территория качается |
+| 🌈 Гипноз и рисование | **Неоновый калейдоскоп** 🆕 | Шарики рисуют неоновые линии с симметрией — получается мандала |
+| | **Спирограф** 🆕 | Спирограф, гармонограф и роза рисуются светящимся пером |
+| | **Волна маятников** 🆕 | Маятники расходятся в змейку и снова сходятся в линию |
+| | **Песочные часы** 🆕 | Разноцветный песок пересыпается слоями, часы переворачиваются |
+| | **DVD-логотип** 🆕 | Тот самый логотип, который (гарантированно!) попадает в угол |
 
-- 🎬 **Запись видео** в 1080×1920 / 720×1280, 30 или 60 fps, 5–60 секунд, MP4 или WebM. Можно записать весь кадр 9:16, квадрат или только нижнюю половину (1080×960).
+У каждого пресета 8–17 настроек (слайдеры, цвета, переключатели, списки), кнопки **🎲 Рандом** и **По умолчанию**. Карточки фильтруются по категориям и ищутся поиском.
+
+## Возможности
+
+- 🎬 **Запись видео** 1080×1920 / 720×1280, 30 или 60 fps, 5–60 секунд, **MP4** (Chrome/Edge) или **WebM**. Весь кадр 9:16, квадрат или только нижняя половина 1080×960.
 - 📸 **PNG-скриншот** кадра.
-- 🔊 **Звуки** на WebAudio (по умолчанию выключены) — синтезируются на лету и могут попасть в запись.
-- 🌱 **Сид**: одна и та же комбинация «пресет + параметры + сид» всегда даёт одну и ту же анимацию.
-- 🔗 **Ссылка с настройками**: пресет и все параметры зашиты в адрес — отправь другу, и у него откроется то же самое.
-- ⭐ **Избранное** в localStorage.
-- 🔢 **Счётчики на видео** (колец осталось, шариков, % разбито…) и **текст сверху** («Сколько колец пробьёт?»).
-- ⛶ **Чистый режим** на весь экран — для записи через OBS. Пауза, перезапуск, скорость 0.25×–3×.
-- ✨ Свечение (bloom), частицы, хвосты, тряска экрана, 4 фона.
-- 🖼 Живые анимированные превью на карточках пресетов.
-- ⌨️ Горячие клавиши: `Пробел` пауза, `R` перезапуск, `G` рандом, `F` чистый режим, `S` скриншот.
+- 🔊 **Звуки** на WebAudio (по умолчанию выключены) — генерируются на лету и попадают в запись.
+- 🌱 **Сид**: одинаковые «пресет + параметры + сид» всегда дают одну и ту же анимацию.
+- 🔗 **Ссылка с настройками** — все параметры зашиты в адрес. ⭐ **Избранное** в браузере.
+- 🔢 **Счётчики** и **текст сверху** («Сколько колец пробьёт?») прямо в видео.
+- ⛶ **Чистый полноэкранный режим** для записи через OBS, пауза, скорость 0.25×–3×.
+- ✨ Свечение, частицы, хвосты, тряска экрана, 4 фона, живые превью на карточках.
+- 📱 Работает на телефоне, устанавливается как **приложение (PWA)** и открывается **офлайн**.
+- ⌨️ `Пробел` пауза · `R` перезапуск · `G` рандом · `F` чистый режим · `S` скриншот.
 
 ## Совместимость
 
-- Лучше всего — **Chrome / Edge** (запись сразу в MP4 H.264). Firefox записывает в WebM. Safari умеет запись в новых версиях, но может работать медленнее.
-- Запись идёт в реальном времени: 15-секундный ролик пишется 15 секунд. Не сворачивай вкладку во время записи — браузер притормаживает фоновые вкладки.
-- Если монтажка не открывает WebM — выбери MP4 или прогони через любой конвертер.
+- Лучше всего — **Chrome / Edge** (запись сразу в MP4 H.264). Firefox пишет WebM.
+- Запись идёт в реальном времени: 15-секундный ролик пишется 15 секунд. Не сворачивай вкладку во время записи.
+- В Chrome звук в MP4 кодируется в Opus — если монтажка его не открывает, пиши без звука или в WebM.
 
 ## Запуск локально
 
@@ -62,35 +82,37 @@ npm run dev      # http://localhost:5173
 npm run build    # сборка в dist/
 ```
 
-Никаких зависимостей в рантайме — чистый JavaScript + Canvas 2D + собственная физика. Сборка — [Vite](https://vitejs.dev). Деплой на GitHub Pages — GitHub Actions (`.github/workflows/deploy.yml`).
+Никаких зависимостей в рантайме — чистый JavaScript + Canvas 2D + собственная физика. Сборка — [Vite](https://vitejs.dev), деплой на GitHub Pages через GitHub Actions.
 
 ## Как добавить свой пресет
 
-Каждый пресет — отдельный модуль в `src/presets/` с одним и тем же интерфейсом:
+Каждый пресет — отдельный модуль в `src/presets/` с одним интерфейсом:
 
 ```js
 export default {
   id: 'my-preset',
+  cat: 'rings',                    // rings | multiply | battle | art
   title: 'Мой пресет',
   desc: 'Короткое описание',
   params: [
-    { key: 'speed', label: 'Скорость', type: 'range', min: 0, max: 100, step: 1, def: 50 },
+    { key: 'speed', label: 'Скорость', type: 'range', min: 0, max: 100, step: 1, def: 50, rand: [20, 80] },
     { key: 'color', label: 'Цвет', type: 'color', def: '#8b5cf6' },
     { key: 'trail', label: 'След', type: 'toggle', def: true },
     { key: 'shape', label: 'Форма', type: 'select', def: 'a', options: [['a', 'Круг'], ['b', 'Квадрат']] },
+    { key: 'label', label: 'Текст', type: 'text', def: 'DVD' },
   ],
-  create(params, api) {          // api: { rng, cx, cy, fx (частицы), shake(), sound() }
+  create(params, api) {            // api: { rng, cx, cy, fx (частицы), shake(), sound() }
     return {
       step(dt) { /* физика, фиксированный шаг 1/120 с */ },
       render(ctx) { /* рисуем в мировых координатах 1080×1920 */ },
       stats: () => [['Шариков', 42]],
-      finished: false,           // true → автоперезапуск
+      finished: false,             // true → автоперезапуск
     };
   },
 };
 ```
 
-Добавь его в `src/presets/index.js` — интерфейс (слайдеры, рандом, ссылки, запись) подхватится автоматически.
+Добавь его в `src/presets/index.js` — слайдеры, рандом, ссылки, превью и запись подхватятся автоматически.
 
 ```
 src/
@@ -99,14 +121,25 @@ src/
   presets/    по модулю на пресет + общие ringCore.js и segRing.js
   params.js   значения по умолчанию, рандом по сиду, кодирование в ссылку
   main.js     интерфейс
+public/       иконки, manifest, sw.js (офлайн), robots.txt, sitemap.xml, og.jpg
 ```
 
 ## Лицензия
 
-[MIT](LICENSE) — используй, форкай, вставляй в свои ролики сколько угодно.
+[MIT](LICENSE) — используй, форкай, вставляй в свои ролики сколько угодно, в том числе в монетизируемые.
+
+**Ключевые слова:** генератор залипалок, залипательные видео, видео для нарезок, нижняя половина нарезки, фон для нарезок стримов, физика шариков, шарик в кольцах, контент-ферма, split screen, TikTok, YouTube Shorts, Reels, VK Клипы.
 
 ---
 
-### English
+## English
 
-**Zalipalki generator** — an open-source, browser-only generator of satisfying looping physics animations for the bottom half of split-screen vertical videos (TikTok / Shorts / Reels). 8 presets (ring escape, multiplying traps, spike shaft, x1–x4 multipliers, smasher, comet, laser battles, ball-in-rings), one-click randomization with reproducible seeds, shareable URLs, favorites, optional WebAudio sound, and one-click video export (1080×1920 MP4/WebM via `MediaRecorder`). No backend, no runtime dependencies. Live: https://yurchik228336.github.io/zalipalki/ — MIT licensed.
+**Zalipalki** ("satisfying things" in Russian slang) is a free, open-source **satisfying video generator** that runs entirely in your browser. It renders 18 looping physics animations — ball escaping rotating rings, Plinko / Galton board, multiplying balls, smasher, laser battles, marble race, Pong Wars color battle, neon kaleidoscope, spirograph, pendulum wave, hourglass sand, the DVD logo — designed for the **bottom half of split-screen TikTok / YouTube Shorts / Instagram Reels** videos (stream clips, podcast clips).
+
+- One-click **video export** (MP4 H.264 or WebM, 1080×1920, 30/60 fps) via `canvas.captureStream()` + `MediaRecorder`; PNG screenshots.
+- Randomize with **reproducible seeds**, shareable URLs, favorites, optional WebAudio sound, on-screen counters and captions.
+- Installable **PWA**, works offline, no backend, no runtime dependencies, MIT licensed.
+
+**Live demo:** https://yurchik228336.github.io/zalipalki/
+
+Keywords: satisfying video generator, satisfying physics simulation, split screen background, tiktok bottom video, brainrot gameplay alternative, bouncing ball in rings, canvas physics, javascript.
